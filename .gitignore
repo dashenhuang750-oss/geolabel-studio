@@ -1,0 +1,47 @@
+# Local Python environments and test caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.tmp/
+
+# Workspaces, annotations, uploaded rasters and export archives
+/data/
+/samples/
+/exports/
+/work/
+/output/
+/release/
+*.sqlite*
+*.db
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.zip
+*.log
+
+# Model weights and local configuration
+/models/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

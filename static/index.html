@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地景智标 · GeoLabel Studio</title>
+<link rel="icon" href="/static/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/vision.css"><link rel="stylesheet" href="/static/grids.css">
+<link rel="stylesheet" href="/static/coordinates.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/static/brand.svg" alt=""><b>地景智标</b><span>GeoLabel</span></div>
+  <button id="spec" class="flat" title="分类字典与判读规则"><i data-i="layers-2"></i><span>地表覆盖分类</span><small>v0.1</small><i data-i="chevron-down"></i></button>
+  <div class="spacer"></div>
+  <button class="flat" id="save" title="保存到本机 · Ctrl+S"><i data-i="check-check"></i><span>载入中</span></button>
+  <button class="flat" id="author" title="切换独立标注员或修改版本"><i data-i="user-round"></i><span>标注员 A</span><i data-i="chevron-down"></i></button>
+  <button class="icon flat" id="help" title="使用帮助与快捷键 · ?"><i data-i="circle-help"></i></button>
+  <span class="sep"></span>
+  <button id="modelCenter" title="模型中心 · 配置多模态服务"><i data-i="sliders-horizontal"></i><span>模型中心</span></button>
+  <button id="import"><i data-i="folder-open"></i>导入影像</button>
+  <button class="primary" id="export"><i data-i="download"></i>导出数据</button>
+</header>
+<div id="gridUpgrade" hidden>当前服务尚不支持坐标定位与 SHP。等「已存本机」后，请重新启动与当前页面版本匹配的本机服务。</div>
+<main>
+  <aside id="left">
+    <section class="library">
+      <h2>影像队列 <b class="badge" id="total">0</b><span class="spacer"></span><button class="icon flat" id="searchBtn" title="筛选影像"><i data-i="search"></i></button>
+      <button class="icon flat" id="addTile" title="添加 GeoTIFF 或恢复草稿 JSON"><i data-i="plus"></i></button></h2>
+      <input id="filter" placeholder="搜索编号或名称" hidden>
+      <div id="tiles"></div>
+    </section>
+    <section class="legend">
+      <h2>标注类别<span class="spacer"></span><button id="rules" class="flat link">判读规则<i data-i="chevron-right"></i></button></h2>
+      <div id="classes"></div>
+      <label class="split" for="reason">属性 / 原因<select id="reason"></select></label>
+      <label class="toggle" title="开启后，绘制、填充和 AI 接受时不会覆盖已标注的区域。橡皮擦仍可主动擦除。"><input type="checkbox" id="protect" checked><span></span>保护已标区域</label>
+    </section>
+  </aside>
+  <article>
+    <div id="toolbar">
+      <button id="leftToggle" class="flat icon edge" title="收起或展开影像与类别"><i data-i="panel-left"></i></button>
+      <div class="spacer"></div>
+      <div id="tools"></div>
+      <span class="sep"></span>
+      <button id="undo" title="撤销 · Ctrl+Z" class="flat icon"><i data-i="undo-2"></i></button>
+      <button id="redo" title="重做 · Ctrl+Y" class="flat icon"><i data-i="redo-2"></i></button>
+      <div class="spacer"></div>
+      <button id="rightToggle" class="flat icon edge" title="收起或展开工具设置"><i data-i="panel-right"></i></button>
+    </div>
+    <div id="gridNav" hidden>
+      <button id="gridHome" title="整景总览与框选范围 · O"><i data-i="grid-2x2"></i>总览</button>
+      <button class="flat icon" id="gridPrev" title="上一块 · PageUp"><i data-i="chevron-left"></i></button>
+      <span id="gridPlace"></span>
+      <button class="flat icon" id="gridNext" title="下一块 · PageDown"><i data-i="chevron-right"></i></button>
+      <button id="gridTodo" class="flat" title="按行查找下个未标完的图块 · N">下个未完成</button>
+      <span class="spacer"></span>
+      <label id="gridAutoWrap" title="标满并保存后自动进入下一个未完成图块，不会自动核对"><input id="gridAuto" type="checkbox">自动续标</label>
+      <button id="gridConfirm"><i data-i="badge-check"></i><span>核对本块</span></button>
+    </div>
+    <div id="stage">
+      <canvas id="canvas" tabindex="0" aria-label="遥感标注画布"></canvas>
+      <div id="north"><b>N</b><svg viewBox="0 0 22 25"><path fill="#eef5ff" d="M11 1 2 23 11 18Z"/><path fill="#8e98aa" d="M11 1 20 23 11 18Z"/></svg></div>
+      <div class="stageLabel" id="sceneLabel"></div>
+      <div id="scale"></div>
+      <span id="locationPin" aria-hidden="true" hidden></span>
+      <div id="pinInfo" hidden>
+        <button class="flat icon" id="pinCenter" title="返回定位点" aria-label="返回定位点"><i data-i="target"></i></button>
+        <div><strong id="pinWgs"></strong><small id="pinNative"></small></div>
+        <button class="flat icon" id="pinCopy" title="复制 WGS84 经纬度" aria-label="复制 WGS84 经纬度"><i data-i="copy"></i></button>
+        <button class="flat icon" id="pinClear" title="清除定位点" aria-label="清除定位点"><i data-i="x"></i></button>
+      </div>
+      <div id="loading"><i data-i="loader-circle"></i>加载影像</div>
+      <section id="welcome" hidden>
+        <i data-i="image-plus"></i>
+        <h1>导入第一张影像</h1>
+        <p>将已配准的 GeoTIFF 拖到这里，或从电脑中选择。<br>大图选「整景网格」，单张切片选「单个窗口」。</p>
+        <button id="firstImport" class="primary"><i data-i="folder-open"></i>选择 GeoTIFF</button>
+        <small>影像和草稿保存在这台电脑，不会自动上传。</small>
+      </section>
+    </div>
+    <div class="canvasBar">
+      <button class="flat icon" id="zoomOut" title="缩小 · -"><i data-i="minus"></i></button>
+      <button class="flat" id="zoom" title="原始比例 · 1:1">100%</button>
+      <button class="flat icon" id="zoomIn" title="放大 · +"><i data-i="plus"></i></button>
+      <button class="flat icon" id="fit" title="适应画布 · F"><i data-i="maximize"></i></button>
+      <div class="spacer"></div>
+      <div class="segment" id="view"><button data-mode="raw">原图</button><button data-mode="overlay" class="on">叠加</button><button data-mode="solid" title="只看已写入的类别，深色为未标 · M">纯色</button><button data-mode="outline">边界</button></div>
+      <label class="opacity"><i data-i="layers"></i><input type="range" id="alpha" min="0" max="100" title="掩膜不透明度" aria-label="掩膜不透明度"><output id="alphaValue" for="alpha"></output></label>
+    </div>
+  </article>
+  <aside id="right">
+    <div class="visionEntry">
+      <button id="prelabel"><i data-i="scan-search"></i>整图预标注<span class="spacer"></span><i data-i="chevron-right"></i></button>
+      <button id="resumeReview" title="复核上次候选，不调用模型" hidden><i data-i="layers"></i>复核候选</button>
+    </div>
+    <section class="options">
+      <h2 id="toolTitle"></h2>
+      <div id="toolOptions"></div>
+    </section>
+    <section class="quality">
+      <h2 title="已判读像元与人工忽略之和，除以源影像有效像元">标注进度<span class="spacer"></span><strong id="pct">0%</strong></h2>
+      <div class="bar" id="progress"></div>
+      <div class="metrics"><div>已标像元<b id="done">0</b></div><div>未标像元<b id="remaining">—</b></div><div>人工忽略<b id="ignored">0</b></div></div>
+      <p id="sourceCount" hidden></p>
+      <button id="check" class="wide"><i data-i="clipboard-check"></i>检查标注<span class="spacer"></span><i data-i="chevron-right"></i></button>
+      <button id="compare" class="wide"><i data-i="layers-2"></i>双标对比<span class="spacer"></span><i data-i="chevron-right"></i></button>
+    </section>
+    <section class="issues"><h2>复核疑点<b class="badge" id="issueCount">0</b><span class="spacer"></span><button class="icon flat" id="flag" title="添加疑点 · Q"><i data-i="plus"></i></button></h2>
+      <div id="issueList"></div>
+    </section>
+    <div class="rightFooter"><button class="flat" id="caption" title="人工填写场景描述与问答"><i data-i="notebook-pen"></i><span>图文标注</span></button><span class="spacer"></span><span id="revision">v01</span></div>
+  </aside>
+</main>
+<footer>
+  <button id="geoLocate" title="输入经纬度、原图坐标或像素列行定位 · L" disabled><i data-i="map-pin"></i>坐标定位</button>
+  <span id="geo"><i data-i="crosshair"></i><span>—</span></span><span id="coords">X —　Y —</span><span id="wgs84" title="WGS84 像元中心，先经度后纬度。按 Alt + 左键取点">WGS84　—</span><span id="hover"></span>
+  <div class="spacer"></div><span id="resolution"></span><span id="crs"></span>
+  <button class="flat" id="hotkeys"><i data-i="keyboard"></i>快捷键</button>
+</footer>
+<input type="file" id="file" accept=".tif,.tiff,.json" hidden>
+<dialog id="modal"><div class="dialogHead"><h2></h2><button class="flat icon" id="close" title="关闭"><i data-i="x"></i></button></div>
+<div id="content"></div><div id="dialogError" hidden></div><div id="actions"></div></dialog>
+<dialog id="visionWindow" aria-labelledby="visionTitle">
+  <div class="visionHeading"><span class="vmark"><i data-i="scan-eye"></i></span>
+    <div><h2 id="visionTitle">模型中心</h2><small id="visionSubtitle"></small></div>
+    <span class="spacer"></span><button id="visionClose" class="flat icon" title="关闭"><i data-i="x"></i></button>
+  </div>
+  <div id="visionBody"></div>
+  <div id="visionNotice" role="status" hidden></div>
+  <div id="visionActions"></div>
+</dialog>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="atlasHeader">
+    <i data-i="map"></i><div><h2 id="atlasTitle">整景总览</h2><span id="atlasDesc"></span></div>
+    <div class="spacer"></div><button id="atlasReload" class="flat" title="刷新图块状态"><i data-i="refresh-cw"></i>刷新</button>
+    <button id="atlasClose" class="flat icon" title="关闭总览"><i data-i="x"></i></button>
+  </div>
+  <div id="atlasContent">
+    <div id="atlasMain">
+      <div class="atlasBar">
+        <div class="segment"><button id="pickCell" class="on"><i data-i="mouse-pointer-2"></i>选块</button><button id="pickRect"><i data-i="square-dashed"></i>框选范围</button></div>
+        <button id="entireGrid" class="flat">全景</button>
+        <span class="spacer"></span><button class="icon flat" id="mapMinus" title="缩小"><i data-i="minus"></i></button>
+        <button class="icon flat" id="mapPlus" title="放大"><i data-i="plus"></i></button>
+        <button class="icon flat" id="mapFit" title="恢复全景"><i data-i="maximize"></i></button>
+      </div>
+      <div id="mapViewport"><canvas id="gridMap" aria-label="整景网格，单击定位，双击进入图块"></canvas><span id="mapHover"></span></div>
+      <div id="gridLegend"></div>
+    </div>
+    <div id="atlasSide">
+      <div id="gridSummary"></div>
+      <div id="cellControls">
+        <div class="pickFields"><label>行 <input id="gridRow" type="number" min="1"></label><label>列 <input id="gridCol" type="number" min="1"></label><button id="gridLocate" title="按行列定位"><i data-i="target"></i>定位</button></div>
+        <button id="gridGeo" class="wide"><i data-i="map-pin"></i>按地理坐标定位</button>
+        <div id="chosenCell"></div>
+        <button class="primary wide" id="gridEnter">开始标注<i data-i="arrow-right"></i></button>
+        <button class="wide" id="gridFind">下个未完成</button>
+      </div>
+      <div id="batchBox" hidden></div>
+    </div>
+  </div>
+  <div id="atlasError" role="status" hidden></div>
+  <div id="atlasFooter"><span id="scopeText"></span><div class="spacer"></div><button id="batchOpen"><i data-i="file-archive"></i>批量导出</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/static/app.js"></script>
+</body></html>

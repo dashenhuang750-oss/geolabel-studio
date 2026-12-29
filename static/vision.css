@@ -1,0 +1,126 @@
+#modelCenter {color:#b5e9db;border-color:#3a635b;background:#213631}
+#modelCenter:hover,#prelabel:hover {background:#2b4c44}
+.visionEntry {padding:14px var(--pad) 0;display:flex;gap:7px}
+.visionEntry button {flex:1;min-width:0;gap:6px;font-size:12px}
+#prelabel {background:#214038;border:1px solid #346f5e;color:#7aedc7;font-weight:600}
+#resumeReview:not([hidden]) {padding-inline:8px}
+.visionEntry:has(#resumeReview:not([hidden])) #prelabel .spacer,.visionEntry:has(#resumeReview:not([hidden])) #prelabel svg:last-child {display:none}
+#visionWindow {width:min(806px,95vw);max-width:96vw;max-height:94dvh;overflow:hidden}
+#visionWindow[open]{display:flex;flex-direction:column}
+#visionWindow[open].waiting {cursor:progress}
+#visionWindow[data-stage=review] {width:min(1110px,96vw)}
+.visionHeading,#visionActions,.vRow,.vEndpoint,.consent,.vLegend,.vLegend span,.vAuth,.vAuth label,.vNote,.vPair figcaption {display:flex;align-items:center;gap:9px}
+.visionHeading,#visionActions {padding:15px 22px;flex:none;background:#1c2027}
+.visionHeading {border-bottom:1px solid #353d48;gap:13px}
+.visionHeading h2 {font-size:16px;min-height:0;margin:0 0 4px}
+.visionHeading small,.vHint,#vKeyBox small {color:var(--muted);font-size:12px;line-height:1.7}
+.vmark {display:grid;place-items:center;width:38px;height:38px;color:var(--teal);background:#234139;border:1px solid #315d52;border-radius:10px;flex-shrink:0}
+.vmark svg.i {width:22px;height:22px}
+#visionBody {padding:22px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#454f5c transparent}
+#visionActions {border-top:1px solid #353d48;gap:10px}
+#visionActions:empty {display:none}
+#visionNotice {color:#9be5d2;font-size:12px;background:#203832;padding:10px 22px;line-height:1.65;flex:none}
+#visionNotice.error {background:#442e2b;color:#ffb89f}
+.waiting #visionNotice:before {content:"";display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:9px;border:2px solid #60e2bc4d;border-top-color:var(--teal);border-radius:100%;animation:spin .8s linear infinite}
+#visionWindow .vRow {justify-content:space-between}
+#visionWindow h3 {font-size:16px;margin:0;line-height:1.5}
+#visionWindow label {color:#cdd5e1;display:block;font-size:12.5px}
+#visionWindow label>input[type=text],#visionWindow input#vBase,#visionWindow textarea {margin-top:7px;resize:vertical}
+#visionWindow label.consent,#visionWindow .vAuth label,#visionWindow label.vRow {display:flex;align-items:center;cursor:pointer;gap:6px}
+#visionWindow input[type=checkbox],#visionWindow input[type=radio]{margin:0 2px 0 0;accent-color:var(--teal)}
+#visionWindow .vHint {margin:6px 0 12px}
+.vBadge {font:11px "Microsoft YaHei UI",sans-serif;color:#87d7c1;padding:4px 8px;border-radius:5px;background:#263e39;white-space:nowrap}
+.configGrid {display:grid;grid-template-columns:185px 1fr;gap:24px}
+.configGrid nav {display:flex;flex-direction:column;gap:5px;border-right:1px solid var(--line);padding-right:16px}
+.configGrid .vendor {justify-content:flex-start;background:transparent;border-color:transparent;color:#c2cddb;height:48px;padding:0 9px;gap:10px}
+.configGrid .vendor:hover {background:#292f39}
+.configGrid .vendor.active {color:white;border-color:#3b675d;background:#273f3c}
+.configGrid .vendor svg {margin-left:auto;color:var(--teal);width:15px}
+.vendorIcon {display:grid;place-items:center;min-width:33px;height:28px;line-height:1;font-weight:650;font-size:11px;border-radius:6px;color:var(--vendor);background:color-mix(in srgb,var(--vendor) 12%,transparent)}
+.configFields {min-width:0}
+.configFields label:not(.vAuth label) {margin:12px 0 15px}
+.vAuth {gap:24px;margin:9px 0 11px}
+.vAuth label:has(input:disabled) {opacity:.49;cursor:default!important}
+#vEnv {font-size:12px;display:flex;align-items:center;justify-content:space-between;padding:10px;background:#161b20;border:1px solid #373f46;border-radius:6px;color:var(--muted);gap:12px}
+#vEnv code {color:#c5d8e7}
+#vKeyBox small {display:block;margin-top:5px}
+.vEndpoint {margin:13px 0;color:#96a8ba;font:11px/1.55 var(--mono);overflow-wrap:anywhere}
+.vEndpoint svg {width:14px}
+.probeBox {border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.probeBox .vHint:last-child {margin-bottom:0!important}
+.probeBox button,#vSwitch,.previewModel button {height:29px;font-size:12px}
+.prepGrid {display:grid;grid-template-columns:1.03fr 1fr;gap:22px}
+.prepScene,.vPair figure img {width:100%;display:block;object-fit:contain;border-radius:6px;max-height:min(40vh,352px);background:#11151b}
+.prepScene {height:clamp(245px,39vh,340px)}
+.vSelected {padding:10px 13px;background:#181e24;border-radius:7px;overflow-wrap:anywhere;margin:7px 0 17px;color:#d8e6ed}
+.vSelected span {font:12px var(--mono);color:#8bdcc7}
+.vDensity,.vBulk {display:flex;gap:5px;margin-top:8px}
+.vDensity button,.vBulk button {flex:1;padding:0 6px;font-size:12px;height:32px;background:#252c34}
+.vDensity button.active,.vBulk button:hover {background:#24413c;border-color:#417a6a;color:#98f7da}
+.vNote {align-items:flex-start;font-size:12px;line-height:1.7;padding:11px 13px;background:#203732;border:1px solid #36544a;color:#acdccc;border-radius:7px;margin-top:12px}
+.vNote svg {margin-top:2px}
+.vNote.attention {background:#362f27;border-color:#5a4937;color:#e9c59b}
+#visionWindow .previewModel .vHint {margin:2px 0 0;font:11px var(--mono);overflow-wrap:anywhere}
+.vPair {display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.vPair figure {margin:0;min-width:0}
+.vPair figure img {height:clamp(205px,33vh,333px);cursor:zoom-in}
+.vPair figure.enlarged {grid-column:1/-1}
+.vPair figure.enlarged img {height:auto;max-height:none;cursor:zoom-out}
+.vPair figcaption {justify-content:space-between;color:#becad8;font-size:12px;margin:3px 0}
+.vPair figcaption button {height:26px;font-size:11px}
+.vDisclosure {padding:9px 2px;border-top:1px solid var(--line);color:#bfccdc}
+.vDisclosure summary {cursor:pointer;font-size:12.5px}
+.vDisclosure summary:hover {color:var(--teal)}
+.vDisclosure pre {border:1px solid var(--line);background:#15191f;white-space:pre-wrap;padding:12px;border-radius:5px;line-height:1.7;font-size:12px;overflow-wrap:anywhere;max-height:290px;overflow:auto;user-select:text}
+.vDisclosure button {height:30px;font-size:12px;margin-top:6px}
+.vNote+.consent {margin-top:10px}
+.reviewGrid {display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px}
+.reviewMain {min-width:0}
+.reviewMain .vRow {margin-bottom:9px}
+#vOpacity {width:22%}#vOpacity:disabled{opacity:.35}
+.reviewViewport {position:relative;background:#12171d;overflow:hidden;border:1px solid #38414a;border-radius:8px}
+#vMap {display:block;width:100%;height:clamp(340px,calc(92dvh - 324px),640px);touch-action:none;cursor:crosshair}
+#vHover {position:absolute;bottom:8px;left:10px;pointer-events:none;color:#d9e5ee;font-size:11px;background:#11171edb;border:1px solid #ffffff22;padding:3px 7px;border-radius:4px}
+.vLegend {margin-top:11px;flex-wrap:wrap;justify-content:center;gap:6px 15px;color:#bcc8d4;font-size:12px}
+.vLegend span {gap:5px}
+.reviewSide {border-left:1px solid var(--line);padding-left:18px;min-width:0}
+#vRegion {padding:12px;background:#181d24;border-radius:7px;margin:8px 0 12px}
+#vRegion strong {font:600 17px var(--mono)}
+#vRegion .vHint {margin:5px 0 0}
+#vClass {width:70%}
+.reviewSide .consent {margin-top:13px}
+.vBulk {border-top:1px solid var(--line);margin:14px 0;padding-top:14px}
+#vIndex {position:relative;max-height:clamp(91px,calc(92dvh - 600px),195px);overflow:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:3px;scrollbar-width:thin;scrollbar-color:#545c6a transparent}
+#vIndex button {height:26px;font:12px var(--mono);padding:0;border-radius:4px;color:color-mix(in srgb,var(--region),white 42%);border:1px solid #414851;background:#191e23}
+#vIndex button.chosen {background:color-mix(in srgb,var(--region) 84%,white);border-color:var(--region);color:#0a0e13;font-weight:600}
+#vIndex button.focus {outline:1.5px solid white;outline-offset:1px}
+#vIndex button:disabled {opacity:.25}
+#visionWindow #vSummary:not(:empty) {color:#e2c6a2;background:#362f29;padding:8px 11px;border-radius:6px;margin-top:13px;overflow-wrap:anywhere}
+#visionWindow .reviewSide p.vHint {margin-bottom:0}
+.vTotal b {display:block;color:#b6f4e1;margin-bottom:4px}
+#visionWindow[data-stage=review] #visionBody {padding:15px 20px}
+@media(max-width:1200px){#modelCenter span{display:none}#modelCenter{padding:0;width:34px}}
+@media(max-width:750px){
+  .visionHeading,#visionActions,#visionBody {padding:12px}
+  .visionHeading h2 {font-size:14px}
+  #visionActions {flex-wrap:wrap;gap:6px}
+  #visionActions button {padding:0 9px;font-size:12px}
+  #visionWindow .configGrid,#visionWindow .prepGrid,.reviewGrid {grid-template-columns:1fr;gap:12px}
+  .configGrid nav {flex-direction:row;overflow:auto;border:none;padding:0 0 6px}
+  .configGrid .vendor {height:35px}
+  .configGrid .vendorIcon {display:none}
+  .prepScene {height:23vh}
+  #vMap {height:40vh}
+  .reviewSide {border:none;padding:0}
+  .vPair figure img {height:23vh}
+  .vTotal {width:100%;display:flex;align-items:center;justify-content:space-between}
+  #vIndex {max-height:154px}
+  #visionWindow #vEnv {flex-wrap:wrap}
+}
+@media(max-width:430px){#modelCenter{width:28px}#author,.brand img{display:none}.vmark{display:none}#vOpacity{width:42px}.reviewMain .vRow{gap:4px}#vLayers button{padding:0 6px}.vLayer{gap:2px}}
+
+#visionWindow input[type=radio]{width:14px;height:14px;flex:none;padding:0}
+#visionWindow .vAuth label{white-space:nowrap}
+#visionWindow .vAuth{gap:15px;flex-wrap:wrap}
+#visionWindow[data-stage=review] .vHint{overflow-wrap:anywhere}
+@media(max-width:610px){.configGrid nav .vendor{padding:0 8px}.vLegend{gap:5px 9px}}

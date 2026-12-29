@@ -1,0 +1,52 @@
+/* Navigation stays separate from the annotation overlay and from exported pixels. */
+footer{min-height:34px;gap:14px;overflow:hidden}
+#geoLocate,#gridGeo{background:var(--tint);border-color:#386259;color:#94efd5}
+#geoLocate:hover,#gridGeo:hover{background:#2c5149}
+#geoLocate{height:25px;font:12px "Microsoft YaHei UI",sans-serif;padding:0 9px;gap:5px}
+#wgs84{color:#94e2ce;font-variant-numeric:tabular-nums}
+#geo{min-width:110px}
+#crs{max-width:138px;display:block;overflow:hidden;text-overflow:ellipsis}
+#gridGeo{margin-top:10px;height:32px}
+#chosenCell .gridPoint{font-size:12px;color:#b3e7dc;background:#223b39;border-radius:5px;padding:7px 10px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#locationPin{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:22px;height:22px;
+  border-radius:50%;box-shadow:0 0 0 1.8px #0f242c,inset 0 0 0 1.5px #0f242c; border:2px solid #fff}
+#locationPin:before,#locationPin:after{content:"";position:absolute;background:#88ffdc;box-shadow:0 0 0 1px #101e27;
+  left:50%;top:50%;transform:translate(-50%,-50%);height:2px;width:10px}
+#locationPin:after{width:2px;height:10px;box-shadow:none}
+#pinInfo{position:absolute;display:flex;align-items:center;gap:6px;right:14px;bottom:12px;max-width:calc(100% - 28px);
+  padding:7px;background:#121b22f5;border:1px solid #56736f;box-shadow:0 3px 12px #0a0f1877;border-radius:8px}
+#pinInfo>div{min-width:0;overflow-wrap:anywhere;user-select:text}
+#pinInfo strong,#pinInfo small{display:block;font:12px/1.6 var(--mono);color:#97f2d8;white-space:pre-wrap}
+#pinInfo small{font-size:11px;color:#b4c4cd}
+#pinInfo.invalid small{color:#ffd197}
+#pinInfo button{width:26px;height:28px;padding:0}
+#pinInfo button:first-child{color:var(--teal)}
+#pinInfo svg{width:15px}
+.geoContext,#geoReference{display:flex;align-items:center;gap:9px}
+.geoContext{font-size:12px;flex-wrap:wrap}
+.geoContext svg{color:var(--teal)}
+.geoContext span{margin-left:auto;color:#aab9c7;font:12px var(--mono)}
+#geoModes{display:flex;margin:19px 0 16px;width:100%;padding:3px}
+#geoModes button{flex:1;height:32px;padding:0 5px}
+#geoModes button.on{background:#25473e;color:#98f9d8}
+#geoLookup .twocol input{font:14px/1.55 var(--mono);padding:8px 10px}
+#geoLookup .twocol label{margin-bottom:8px}
+#geoHint,#geoReference,#geoLookup .hint{font-size:12px;line-height:1.65}
+#geoHint{color:#9cabbc}
+#geoReference{justify-content:space-between;background:#191f27;padding:7px 9px 7px 13px;border-radius:7px;margin:17px 0 12px}
+#geoReference button{color:var(--teal);height:27px}
+#geoLookup .hint{margin-bottom:0}
+.shapeOption{display:flex;align-items:baseline;gap:9px;border:1px solid #405059;padding:11px 12px;border-radius:8px;background:#19222a;cursor:pointer}
+.shapeOption:has(input:checked){background:#1c3533;border-color:#37695d}
+.shapeOption input{margin:0}
+.shapeOption small{display:block;margin-top:3px;font-size:12px;color:#adc7c9;line-height:1.65}
+#content .shapeResult{padding:11px 13px;border-radius:6px;background:#19212a;font-size:12px}
+.shapeResult svg{color:var(--teal);margin-right:3px}
+@media(max-width:1150px){footer{gap:9px;padding:0 10px}#resolution{display:none}}
+@media(max-width:790px){footer #coords{display:none}}
+@media(max-width:540px){#crs{display:none}#geoLocate{font-size:11px;padding:0 6px}#geoModes button{font-size:11px}
+  #pinInfo{right:8px;max-width:calc(100% - 16px);gap:2px}#pinInfo strong{font-size:11px}}
+@media(max-width:380px){#wgs84{white-space:normal;font-size:10px}#geoLocate svg{display:none}}
+
+body:has(#pinInfo:not([hidden])) #toast{bottom:170px}
+@media(max-width:540px){body:has(#pinInfo:not([hidden])) #toast{bottom:182px}}
